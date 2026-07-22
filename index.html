@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto ITSM — CETPRO Corcovado | CATI 2026</title>
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root { --pri: #0d2240; --pri2: #1a3a5c; --pri3: #2c5f8a; --gold: #c9a84c; }
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f6f8; color: #333; }
+
+    .screen-only { display: block; }
+    .print-only { display: none; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #080d18 0%, var(--pri) 30%, var(--pri2) 60%, var(--pri3) 100%);
+      color: #fff; padding: 60px 0 50px; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 70%, rgba(201,168,76,0.08) 0%, transparent 50%); }
+    .hero-logo { width: 90px; height: 90px; border-radius: 18px; border: 3px solid rgba(255,255,255,0.3); margin-bottom: 20px; position: relative; }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.5px; position: relative; }
+    .hero .subtitle { font-size: 1.1rem; opacity: 0.85; max-width: 700px; margin: 10px auto 30px; position: relative; }
+    .hero .badge-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; position: relative; }
+    .hero .badge-pill { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 8px 20px; border-radius: 50px; font-size: 0.85rem; }
+
+    /* Section titles */
+    .section-title { text-align: center; margin: 50px 0 30px; }
+    .section-title h2 { font-weight: 800; color: var(--pri); font-size: 2rem; }
+    .section-title .line { width: 60px; height: 4px; background: var(--gold); margin: 10px auto; border-radius: 2px; }
+    .section-title p { color: #666; max-width: 600px; margin: 0 auto; }
+
+    /* System cards */
+    .sys-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; height: 100%; }
+    .sys-card:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,0.14); }
+    .sys-card-header { padding: 28px 24px 20px; color: #fff; }
+    .sys-card-header.sys1 { background: linear-gradient(135deg, #1a3a5c, #2c5f8a); }
+    .sys-card-header.sys2 { background: linear-gradient(135deg, #0d2240, #1a3a5c); }
+    .sys-card-header .sys-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .sys-card-header h3 { font-weight: 700; margin: 0; font-size: 1.2rem; }
+    .sys-card-body { padding: 20px 24px; }
+    .sys-card-body ul { list-style: none; padding: 0; }
+    .sys-card-body li { padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }
+    .sys-card-body li i { color: #198754; margin-right: 8px; }
+    .sys-card-footer { padding: 0 24px 20px; }
+
+    /* Feature grid */
+    .feature-item { text-align: center; padding: 25px 15px; }
+    .feature-item .feat-icon { font-size: 2.8rem; margin-bottom: 12px; }
+    .feature-item h5 { font-weight: 700; color: var(--pri); }
+    .feature-item p { font-size: 0.9rem; color: #666; }
+
+    /* Architecture */
+    .arch-box { background: #fff; border-radius: 16px; padding: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); text-align: center; }
+    .arch-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+    .arch-node { background: var(--pri2); color: #fff; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; }
+    .arch-node.light { background: #e8ecf1; color: var(--pri); }
+    .arch-arrow { color: var(--gold); font-size: 1.5rem; }
+
+    /* Stats */
+    .stat-card { background: #fff; border-radius: 14px; padding: 24px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .stat-card .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--pri2); }
+    .stat-card .stat-label { color: #666; font-size: 0.85rem; margin-top: 4px; }
+
+    /* Print FAB */
+    .print-fab { position: fixed; bottom: 28px; right: 28px; z-index: 1000; background: var(--pri); color: #fff; border: none; border-radius: 50px; padding: 14px 28px; font-size: 1rem; font-weight: 600; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,0.25); transition: transform 0.2s; display: flex; align-items: center; gap: 8px; }
+    .print-fab:hover { transform: scale(1.06); background: var(--pri3); }
+
+    /* QR Section */
+    .qr-section { background: #fff; border-radius: 16px; padding: 30px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .qr-section h4 { font-weight: 700; color: var(--pri); }
+    .qr-container { display: inline-block; padding: 16px; background: #fff; border: 3px solid var(--pri); border-radius: 16px; }
+    .qr-container canvas, .qr-container img { display: block; }
+    .qr-url { font-family: monospace; font-size: 1rem; color: var(--pri); margin-top: 10px; word-break: break-all; }
+    .qr-instruction { font-size: 0.85rem; color: #888; margin-top: 5px; }
+
+    /* Footer */
+    .site-footer { background: var(--pri); color: rgba(255,255,255,0.8); padding: 30px 0; text-align: center; margin-top: 50px; }
+
+    /* ===================== PRINT: A4 DIPTYCH ===================== */
+    @media print {
+      @page { size: A4 landscape; margin: 0; }
+      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .screen-only, .print-fab { display: none !important; }
+      .print-only { display: block !important; }
+
+      .diptych-page { width: 297mm; height: 210mm; display: flex; page-break-after: always; background: #fff; }
+      .diptych-panel { width: 148.5mm; height: 210mm; padding: 14mm 12mm; box-sizing: border-box; position: relative; overflow: hidden; }
+      .diptych-panel.left { border-right: 1px dashed #ccc; }
+
+      .panel-back { background: linear-gradient(135deg, #0d2240 0%, #1a3a5c 100%); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+      .panel-back .logo-sm { width: 50px; height: 50px; border-radius: 10px; border: 2px solid rgba(255,255,255,0.3); margin-bottom: 15px; }
+      .panel-back h4 { font-size: 13pt; font-weight: 700; margin: 0; }
+      .panel-back p { font-size: 8pt; opacity: 0.8; margin: 8px 0; }
+      .panel-back .credits { margin-top: 20px; font-size: 7pt; opacity: 0.6; line-height: 1.6; }
+
+      .panel-front { background: linear-gradient(135deg, #0a1628 0%, var(--pri) 40%, var(--pri3) 100%); color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; }
+      .panel-front::before { content: ''; position: absolute; inset: 12mm; border: 1.5px solid rgba(255,255,255,0.15); border-radius: 4px; }
+      .panel-front .logo-lg { width: 75px; height: 75px; border-radius: 16px; border: 3px solid rgba(255,255,255,0.4); margin-bottom: 20px; }
+      .panel-front h2 { font-size: 20pt; font-weight: 800; letter-spacing: 1px; margin: 0; }
+      .panel-front .gold-line { width: 50px; height: 3px; background: var(--gold); margin: 14px auto; }
+      .panel-front h3 { font-size: 11pt; font-weight: 400; opacity: 0.9; margin: 0; line-height: 1.5; }
+      .panel-front .bottom-tag { position: absolute; bottom: 16mm; font-size: 7pt; opacity: 0.6; }
+
+      .panel-inside { background: #fff; color: #222; padding: 12mm 11mm; }
+      .panel-inside h3 { font-size: 12pt; font-weight: 800; color: var(--pri); margin: 0 0 8px; border-bottom: 2px solid var(--gold); padding-bottom: 5px; }
+      .panel-inside h4 { font-size: 10pt; font-weight: 700; color: var(--pri2); margin: 12px 0 4px; }
+      .panel-inside p, .panel-inside li { font-size: 7.5pt; line-height: 1.55; color: #444; margin: 0 0 4px; }
+      .panel-inside ul { padding-left: 12px; margin: 4px 0; }
+      .panel-inside .mini-stat { display: inline-block; background: #e8ecf1; padding: 3px 8px; border-radius: 4px; font-weight: 700; color: var(--pri); font-size: 8pt; margin: 2px; }
+      .panel-inside .impact-box { background: #f0f7ff; border-left: 3px solid var(--pri3); padding: 6px 10px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 7.5pt; }
+      .panel-inside .norm-box { background: #fffbf0; border-left: 3px solid var(--gold); padding: 6px 10px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 7.5pt; }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.5rem; }
+      .hero .subtitle { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== SCREEN CONTENT ==================== -->
+<div class="screen-only">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="img/logo_cetpro.jpg" alt="CETPRO Corcovado" class="hero-logo">
+    <h1>Sistema de Gestión de Infraestructura<br>Tecnológica — CETPRO Corcovado</h1>
+    <p class="subtitle">Proyecto de Prácticas Pre-Profesionales | CATI — Centro de Atención Tecnológica Institucional | 2026</p>
+    <div class="badge-row">
+      <span class="badge-pill"><i class="bi bi-pc-display me-1"></i> Inventario ITSM</span>
+      <span class="badge-pill"><i class="bi bi-ticket-perforated me-1"></i> Mesa de Ayuda</span>
+      <span class="badge-pill"><i class="bi bi-diagram-3 me-1"></i> Gestión de Tickets</span>
+      <span class="badge-pill"><i class="bi bi-shield-check me-1"></i> Infraestructura</span>
+    </div>
+  </section>
+
+  <div class="container py-4">
+
+    <!-- QR CODE ACCESS -->
+    <div class="qr-section mb-5">
+      <h4><i class="bi bi-qr-code me-2"></i>Acceda a esta presentación desde su dispositivo</h4>
+      <p class="text-muted small mb-3">Escanee el código QR con la cámara de su celular o tablet</p>
+      <div class="qr-container" id="qr-box">
+        <div id="qr-code"></div>
+      </div>
+      <div class="qr-url" id="qr-url-text">Cargando dirección...</div>
+      <div class="qr-instruction"><i class="bi bi-camera me-1"></i> Abra la cámara y apunte al código QR</div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="section-title">
+      <h2>Visión General del Proyecto</h2>
+      <div class="line"></div>
+      <p>Dos sistemas web complementarios desarrollados para digitalizar, diagnosticar y gestionar la infraestructura tecnológica del CETPRO Corcovado, permitiendo una administración eficiente de los recursos TI.</p>
+    </div>
+
+    <!-- IMPORTANCE -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-3 col-6"><div class="feature-item"><div class="feat-icon">🎯</div><h5>Importancia</h5><p>Primera digitalización integral de la infraestructura TI del CETPRO.</p></div></div>
+      <div class="col-md-3 col-6"><div class="feature-item"><div class="feat-icon">📋</div><h5>Fundamentación</h5><p>Basado en diagnóstico real de 29 equipos y 6 entrevistas a docentes.</p></div></div>
+      <div class="col-md-3 col-6"><div class="feature-item"><div class="feat-icon">⚙️</div><h5>Gestión</h5><p>CRUD completo con dashboards analíticos en tiempo real.</p></div></div>
+      <div class="col-md-3 col-6"><div class="feature-item"><div class="feat-icon">📈</div><h5>Impacto</h5><p>Reducción del tiempo de diagnóstico y mejora en toma de decisiones.</p></div></div>
+    </div>
+
+    <!-- TWO SYSTEMS -->
+    <div class="section-title"><h2>Sistemas Desarrollados</h2><div class="line"></div></div>
+    <div class="row g-4 mb-5">
+      <div class="col-lg-6">
+        <div class="sys-card">
+          <div class="sys-card-header sys1">
+            <div class="sys-icon"><i class="bi bi-cpu"></i></div>
+            <h3>Sistema 1: Inventario de Infraestructura Tecnológica</h3>
+          </div>
+          <div class="sys-card-body">
+            <ul>
+              <li><i class="bi bi-check2"></i> <strong>29 equipos</strong> inventariados con diagnóstico completo</li>
+              <li><i class="bi bi-check2"></i> <strong>23 ambientes</strong> con infraestructura de red</li>
+              <li><i class="bi bi-check2"></i> <strong>6 entrevistas</strong> de diagnóstico docente</li>
+              <li><i class="bi bi-check2"></i> Dashboard KPIs + gráficos Chart.js</li>
+              <li><i class="bi bi-check2"></i> Diagnóstico HW, SW y rendimiento</li>
+              <li><i class="bi bi-check2"></i> Hallazgos, recomendaciones y estado físico</li>
+              <li><i class="bi bi-check2"></i> Infraestructura: eléctrica, red, WiFi</li>
+            </ul>
+          </div>
+          <div class="sys-card-footer">
+            <span class="badge bg-primary me-1">HTML5</span><span class="badge bg-primary me-1">CSS3</span><span class="badge bg-primary me-1">JS</span><span class="badge bg-info me-1">localStorage</span><span class="badge bg-info me-1">Bootstrap 5</span><span class="badge bg-info me-1">Chart.js</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="sys-card">
+          <div class="sys-card-header sys2">
+            <div class="sys-icon"><i class="bi bi-ticket-perforated"></i></div>
+            <h3>Sistema 2: Mesa de Ayuda — Tickets de Incidentes</h3>
+          </div>
+          <div class="sys-card-body">
+            <ul>
+              <li><i class="bi bi-check2"></i> <strong>16 tickets</strong> basados en hallazgos reales</li>
+              <li><i class="bi bi-check2"></i> Ciclo: Abierto → En Proceso → Resuelto → Cerrado</li>
+              <li><i class="bi bi-check2"></i> Dashboard KPIs, SLA y tiempo promedio</li>
+              <li><i class="bi bi-check2"></i> Asignación de técnicos con historial</li>
+              <li><i class="bi bi-check2"></i> Timeline de atención con comentarios</li>
+              <li><i class="bi bi-check2"></i> <strong>Impresión de reporte</strong> de incidente</li>
+              <li><i class="bi bi-check2"></i> Prioridades: Crítica, Alta, Media, Baja</li>
+            </ul>
+          </div>
+          <div class="sys-card-footer">
+            <span class="badge bg-primary me-1">Node.js</span><span class="badge bg-primary me-1">Express 5</span><span class="badge bg-info me-1">REST API</span><span class="badge bg-info me-1">JSON</span><span class="badge bg-info me-1">Bootstrap 5</span><span class="badge bg-info me-1">Chart.js</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY STATS -->
+    <div class="section-title"><h2>Datos del Diagnóstico Real</h2><div class="line"></div></div>
+    <div class="row g-3 mb-5">
+      <div class="col-md-2 col-4"><div class="stat-card"><div class="stat-num">29</div><div class="stat-label">Equipos</div></div></div>
+      <div class="col-md-2 col-4"><div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Operativos</div></div></div>
+      <div class="col-md-2 col-4"><div class="stat-card"><div class="stat-num">21</div><div class="stat-label">Con Obs.</div></div></div>
+      <div class="col-md-2 col-4"><div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Requieren Mant.</div></div></div>
+      <div class="col-md-2 col-4"><div class="stat-card"><div class="stat-num">7</div><div class="stat-label">Ambientes</div></div></div>
+      <div class="col-md-2 col-4"><div class="stat-card"><div class="stat-num">16</div><div class="stat-label">Tickets</div></div></div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="section-title"><h2>Arquitectura Técnica</h2><div class="line"></div></div>
+    <div class="arch-box mb-5">
+      <div class="arch-flow">
+        <div class="arch-node light"><i class="bi bi-file-earmark-spreadsheet"></i> XLSX / PDF</div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node"><i class="bi bi-database"></i> Seed / JSON</div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node"><i class="bi bi-server"></i> Express API</div>
+        <div class="arch-arrow">&rarr;</div>
+        <div class="arch-node"><i class="bi bi-window"></i> SPA Frontend</div>
+      </div>
+      <p class="text-muted small mt-3">Ambos sistemas cuentan con versión standalone (localStorage, offline) y versión servidor (Express, LAN/Internet)</p>
+      <div class="row mt-3">
+        <div class="col-md-4 small"><span class="badge bg-secondary me-1">Frontend</span> HTML5 + CSS3 + Bootstrap 5 + Chart.js</div>
+        <div class="col-md-4 small"><span class="badge bg-secondary me-1">Backend</span> Node.js + Express 5 + REST API</div>
+        <div class="col-md-4 small"><span class="badge bg-secondary me-1">Datos</span> JSON / localStorage / XLSX import</div>
+      </div>
+    </div>
+
+    <!-- REGULATIONS & STANDARDS -->
+    <div class="section-title"><h2>Normativas y Estándares</h2><div class="line"></div></div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+          <h5 class="fw-bold"><i class="bi bi-building-check me-2 text-success"></i>Marco Institucional</h5>
+          <p class="small text-muted">Alineado con los lineamientos del MINEDU para CETPROs y la gestión de recursos tecnológicos en instituciones educativas técnico-productivas.</p>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+          <h5 class="fw-bold"><i class="bi bi-shield-check me-2 text-primary"></i>ITIL / ITSM</h5>
+          <p class="small text-muted">Sistema de tickets basado en mejores prácticas ITIL para gestión de incidentes: registro, clasificación, priorización, asignación, resolución y cierre documentado.</p>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100"><div class="card-body">
+          <h5 class="fw-bold"><i class="bi bi-lock me-2 text-warning"></i>Buenas Prácticas</h5>
+          <p class="small text-muted">Separación frontend/backend, API RESTful, persistencia de datos, interfaz responsive, diseño mobile-first, código modular y documentado.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- METHODOLOGY -->
+    <div class="section-title"><h2>Manejo y Gestión del Sistema</h2><div class="line"></div></div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm"><div class="card-body">
+          <h5><i class="bi bi-clipboard-check me-2 text-primary"></i>Flujo de Trabajo — Inventario</h5>
+          <ol class="small">
+            <li><strong>Diagnóstico en campo:</strong> Recolección de datos con fichas físicas y formularios</li>
+            <li><strong>Importación:</strong> Los XLSX se procesan mediante seed script que normaliza datos</li>
+            <li><strong>Visualización:</strong> Dashboard con KPIs muestran el estado general</li>
+            <li><strong>Gestión:</strong> CRUD de equipos, ambientes e infraestructura desde interfaz web</li>
+            <li><strong>Reportes:</strong> Hallazgos y recomendaciones para toma de decisiones</li>
+          </ol>
+        </div></div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm"><div class="card-body">
+          <h5><i class="bi bi-clipboard-pulse me-2 text-danger"></i>Flujo de Trabajo — Tickets</h5>
+          <ol class="small">
+            <li><strong>Registro:</strong> El usuario reporta un incidente con categoría y prioridad</li>
+            <li><strong>Asignación:</strong> Se asigna un técnico responsable y un SLA según prioridad</li>
+            <li><strong>Seguimiento:</strong> Timeline de comentarios y cambios de estado</li>
+            <li><strong>Resolución:</strong> Se documenta la solución y se cierra el ticket</li>
+            <li><strong>Impresión:</strong> Reporte formal del incidente con firmas para respaldo</li>
+          </ol>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- IMPACT -->
+    <div class="section-title"><h2>Impacto del Proyecto</h2><div class="line"></div></div>
+    <div class="row g-3 mb-5">
+      <div class="col-md-4"><div class="card bg-success text-white border-0 h-100"><div class="card-body"><h5><i class="bi bi-graph-up-arrow me-2"></i>Eficiencia Operativa</h5><p class="small mb-0">Reducción del tiempo de diagnóstico de horas a minutos. Centralización de información antes dispersa.</p></div></div></div>
+      <div class="col-md-4"><div class="card bg-primary text-white border-0 h-100"><div class="card-body"><h5><i class="bi bi-people me-2"></i>Transparencia</h5><p class="small mb-0">Trazabilidad completa de cada incidente. Historial documentado permite auditar tiempos de respuesta.</p></div></div></div>
+      <div class="col-md-4"><div class="card bg-dark text-white border-0 h-100"><div class="card-body"><h5><i class="bi bi-lightbulb me-2"></i>Toma de Decisiones</h5><p class="small mb-0">Datos agregados permiten identificar patrones: equipos problemáticos, ambientes críticos, necesidades.</p></div></div></div>
+    </div>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <img src="img/logo_cetpro.jpg" alt="CETPRO" style="width:40px;height:40px;border-radius:8px;margin-bottom:10px"><br>
+      <strong>CETPRO Corcovado</strong> — CATI 2026<br>
+      <small>Prácticas Pre-Profesionales — Desarrollo de Sistemas de Información</small>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ==================== PRINT: A4 DIPTYCH ==================== -->
+<div class="print-only" id="diptych-container">
+
+  <!-- PAGE 1 (SIDE A): Back Cover (left) | Front Cover (right) -->
+  <div class="diptych-page">
+    <div class="diptych-panel left panel-back">
+      <img src="img/logo_cetpro.jpg" alt="CETPRO" class="logo-sm">
+      <h4>CETPRO Corcovado</h4>
+      <p>Centro de Educación Técnico-Productiva</p>
+      <div style="width:40px;height:2px;background:#c9a84c;margin:12px auto"></div>
+      <p style="font-size:8pt;line-height:1.7;max-width:90%"><strong>CATI</strong> — Centro de Atención Tecnológica Institucional<br>Prácticas Pre-Profesionales 2026<br>Desarrollo de Sistemas de Información</p>
+      <div class="credits"><strong>Equipo Técnico:</strong><br>Sebastián Ysmael Huayta López<br>Julio Gyordano Torres Pareja<br>Marlon Jhair Falcon<br>Christian Guerrero Condori<br><br><strong>Supervisión:</strong><br>Prof. Juan Carlos Ccanto Camacho</div>
+    </div>
+    <div class="diptych-panel panel-front">
+      <img src="img/logo_cetpro.jpg" alt="CETPRO" class="logo-lg">
+      <h2>SISTEMA ITSM</h2>
+      <div class="gold-line"></div>
+      <h3>Gestión de Infraestructura<br>Tecnológica &amp; Mesa de Ayuda<br>para el CETPRO Corcovado</h3>
+      <div style="margin-top:20px;font-size:8pt;opacity:0.7">CATI · Prácticas Pre-Profesionales · 2026</div>
+      <div id="qr-diptych" style="margin-top:15px;width:70px;height:70px;background:#fff;padding:5px;border-radius:6px"></div>
+      <div style="font-size:6pt;opacity:0.5;margin-top:4px">Escanear para acceder</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 (SIDE B): Inside Left | Inside Right -->
+  <div class="diptych-page">
+    <div class="diptych-panel left panel-inside">
+      <h3>Sistema 1 — Inventario ITSM</h3>
+      <p><strong>Objetivo:</strong> Digitalizar el diagnóstico y la gestión del inventario de infraestructura tecnológica del CETPRO.</p>
+      <h4>📊 Datos Gestionados</h4>
+      <p><span class="mini-stat">29 equipos</span> <span class="mini-stat">23 ambientes</span> <span class="mini-stat">6 entrevistas</span> <span class="mini-stat">6 infra. red</span></p>
+      <h4>🔧 Funcionalidades Clave</h4>
+      <ul><li>Inventario completo con diagnóstico HW/SW/rendimiento</li><li>Dashboard con KPIs: equipos por estado, por ambiente</li><li>CRUD de equipos, ambientes e infraestructura de red</li><li>Registro de hallazgos y recomendaciones por equipo</li><li>Entrevistas de diagnóstico tecnológico al personal</li></ul>
+      <h4>🛠️ Stack Tecnológico</h4>
+      <p>HTML5 · CSS3 · JavaScript · Bootstrap 5 · Chart.js · localStorage · Node.js + Express (versión online)</p>
+      <div class="impact-box"><strong>💡 Impacto:</strong> Primera base de datos digital de infraestructura TI. Permite identificar equipos críticos (2 requieren mantenimiento correctivo urgente, 21 con observaciones).</div>
+      <div class="norm-box"><strong>📋 Normativa:</strong> Alineado con estándares de inventario TI institucional. Fichas de diagnóstico basadas en formato CATI oficial.</div>
+    </div>
+    <div class="diptych-panel panel-inside">
+      <h3>Sistema 2 — Mesa de Ayuda</h3>
+      <p><strong>Objetivo:</strong> Gestionar incidentes tecnológicos mediante tickets con ciclo de vida completo, asignación y SLA.</p>
+      <h4>📊 Métricas</h4>
+      <p><span class="mini-stat">16 tickets</span> <span class="mini-stat">8 abiertos</span> <span class="mini-stat">4 en proceso</span> <span class="mini-stat">4 resueltos</span> <span class="mini-stat">12 SLA vencidos</span> <span class="mini-stat">16.1h prom.</span></p>
+      <h4>🔧 Funcionalidades Clave</h4>
+      <ul><li>Ciclo completo: Abierto → En Proceso → Resuelto → Cerrado</li><li>Priorización: Crítica (&lt;4h), Alta (&lt;12h), Media (&lt;24h), Baja (&lt;72h)</li><li>Asignación de técnicos y seguimiento con timeline</li><li>Dashboard con KPIs: SLA, tiempo promedio, por estado/categoría</li><li><strong>Impresión de reporte de atención con firmas</strong></li></ul>
+      <h4>🛠️ Stack Tecnológico</h4>
+      <p>Node.js · Express 5 · REST API · JSON · Bootstrap 5 · Chart.js · localStorage (versión offline)</p>
+      <div class="impact-box"><strong>💡 Impacto:</strong> Sistema basado en ITIL. Trazabilidad completa de incidentes. El 75% de los tickets (12/16) tienen SLA vencido → justifica necesidad de sistema formal de atención.</div>
+      <div class="norm-box"><strong>📋 Normativa:</strong> Marco ITIL v4 para gestión de incidentes. Documentación de solución aplicada. Reportes imprimibles con validez administrativa.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PRINT BUTTON -->
+<button class="print-fab screen-only" onclick="window.print()" title="Imprimir díptico A4">
+  <i class="bi bi-printer"></i> Imprimir Díptico A4
+</button>
+
+<!-- QR Code Library + Generator -->
+<script src="vendor/qrcode/qrcode.min.js"></script>
+<script>
+(function() {
+  // Get the full URL of this page
+  var url = window.location.href.replace(/\/$/, '');
+  // Remove index.html for cleaner URL if present
+  url = url.replace(/\/index\.html$/, '') || url;
+
+  // Show URL text
+  var urlEl = document.getElementById('qr-url-text');
+  if (urlEl) urlEl.textContent = url;
+
+  // Generate QR for screen
+  var qrScreen = document.getElementById('qr-code');
+  if (qrScreen) {
+    new QRCode(qrScreen, {
+      text: url,
+      width: 200,
+      height: 200,
+      colorDark: '#1a3a5c',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
+
+  // Generate QR for diptych (smaller, for print)
+  var qrPrint = document.getElementById('qr-diptych');
+  if (qrPrint) {
+    new QRCode(qrPrint, {
+      text: url,
+      width: 70,
+      height: 70,
+      colorDark: '#1a3a5c',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.L
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
